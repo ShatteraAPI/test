@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marek Nowak — programista</title>
+  <meta name="description" content="Projektuję i piszę aplikacje webowe: TypeScript, Node, Postgres. Dostępne od lutego 2027.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317191a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='%23f4f2ec' text-anchor='middle'%3Emn%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Przejdź do treści</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="mark" href="#top" aria-label="Marek Nowak — start">
+        <span class="mark__glyph" aria-hidden="true">&gt;_</span>
+        <span class="mark__name">Marek Nowak</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Nawigacja główna">
+        <ul>
+          <li><a href="#o-mnie" data-i18n="nav.about">O mnie</a></li>
+          <li><a href="#projekty" data-i18n="nav.work">Projekty</a></li>
+          <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
+          <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="topbar__tools">
+        <button class="lang" id="lang-toggle" type="button" aria-label="Przełącz na angielski" lang="en">
+          <span class="lang__cur">PL</span><span class="lang__alt">EN</span>
+        </button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="sr-only" data-i18n="menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Dostępny od lutego 2027 · zdalnie / Kraków</span>
+          </p>
+          <h1 data-i18n="hero.title">Backend, który da się utrzymać. Front, który da się używać.</h1>
+          <p class="lead" data-i18n="hero.lead">
+            Jestem Marek — programista od siedmiu lat. Biorę odpowiedzialność za całą ścieżkę:
+            model danych, API, wdrożenie i to, co użytkownik faktycznie klika.
+          </p>
+          <div class="actions">
+            <a class="btn btn--primary" href="mailto:marek@example.com" data-i18n="hero.ctaMail">Napisz do mnie</a>
+            <a class="btn btn--ghost" href="#projekty" data-i18n="hero.ctaWork">Zobacz projekty</a>
+          </div>
+        </div>
+
+        <aside class="snapshot" aria-label="Szybki podgląd">
+          <pre class="snip" aria-hidden="true"><code><span class="c">// praca.ts</span>
+<span class="k">export const</span> stan = {
+  rola: <span class="s">"full-stack"</span>,
+  jezyki: [<span class="s">"TypeScript"</span>, <span class="s">"Go"</span>, <span class="s">"SQL"</span>],
+  doswiadczenie: <span class="n">7</span>, <span class="c">// lat</span>
+  forma: <span class="s">"B2B · remote"</span>
+};</code></pre>
+          <dl class="snapshot__facts">
+            <div><dt data-i18n="facts.years">Lata doświadczenia</dt><dd>7</dd></div>
+            <div><dt data-i18n="facts.projects">Wdrożone projekty</dt><dd>23</dd></div>
+            <div><dt data-i18n="facts.team">Rozmiar zespołu</dt><dd>do 6</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- O MNIE -->
+    <section class="section" id="o-mnie" aria-labelledby="h-about">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="h-about"><span class="idx" aria-hidden="true">01</span><span data-i18n="about.title">O mnie</span></h2>
+        <div class="section__body prose">
+          <p data-i18n="about.p1">
+            Zaczynałem od skryptów automatyzujących pracę w małej firmie logistycznej. Dziś projektuję
+            systemy, w których jeden zespół odpowiada za całość: schemat bazy, API, panel i wdrożenie.
+          </p>
+          <p data-i18n="about.p2">
+            Lubię problemy, w których da się policzyć efekt — czas odpowiedzi, koszt zapytania, liczbę
+            kroków w formularzu. Reszta to dyscyplina: małe zmiany, testy na granicy modułów i logi,
+            które coś mówią.
+          </p>
+          <h3 data-i18n="about.now">Czym zajmuję się teraz</h3>
+          <p data-i18n="about.p3">
+            Pracuję nad migracją platformy danych klienta z MongoDB do PostgreSQL, w zespole czterech osób.
+            Poza pracą prowadzę małe narzędzie open source do monitorowania jobów cron.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section class="section" id="projekty" aria-labelledby="h-work">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="h-work"><span class="idx" aria-hidden="true">02</span><span data-i18n="work.title">Wybrane projekty</span></h2>
+        <div class="section__body">
+          <ol class="projects">
+            <li class="project">
+              <div class="project__meta">
+                <span>2025 — 2026</span>
+                <span data-i18n="work.p1.role">Tech lead</span>
+              </div>
+              <h3 class="project__title" data-i18n="work.p1.title">Migracja danych do PostgreSQL</h3>
+              <p class="project__desc" data-i18n="work.p1.desc">
+                Przeniesienie 40 mln dokumentów do relacyjnego modelu bez przerwy w działaniu. Dwukierunkowa
+                replikacja, potem przełączenie ruchu.
+              </p>
+              <p class="project__result" data-i18n="work.p1.result">
+                Wynik: brak przestoju, zapytania raportowe 9× szybsze, koszty bazy −35%.
+              </p>
+              <ul class="tags">
+                <li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li>
+              </ul>
+            </li>
+            <li class="project">
+              <div class="project__meta">
+                <span>2024</span>
+                <span data-i18n="work.p2.role">Programista</span>
+              </div>
+              <h3 class="project__title" data-i18n="work.p2.title">Panel dla wypożyczalni sprzętu</h3>
+              <p class="project__desc" data-i18n="work.p2.desc">
+                Rezerwacje, harmonogramy i umowy dla 60 oddziałów. Wcześniej papier i trzy arkusze.
+              </p>
+              <p class="project__result" data-i18n="work.p2.result">
+                Wynik: rezerwacja w 4 krokach zamiast 11, mniej telefonów do biura o połowę.
+              </p>
+              <ul class="tags">
+                <li>React</li><li>Node.js</li><li>PostgreSQL</li><li>Tailwind</li>
+              </ul>
+            </li>
+            <li class="project">
+              <div class="project__meta">
+                <span>2023</span>
+                <span data-i18n="work.p3.role">Projekt open source</span>
+              </div>
+              <h3 class="project__title" data-i18n="work.p3.title">Cronwatch — monitoring jobów</h3>
+              <p class="project__desc" data-i18n="work.p3.desc">
+                Małe CLI + endpoint do wysyłania pingów z harmonogramów cron. Alert, gdy job milczy,
+                zanim ktoś zauważy to w danych.
+              </p>
+              <p class="project__result" data-i18n="work.p3.result">
+                Wynik: 1,2 tys. gwiazdek, używane m.in. przez dwa banki i jeden uniwersytet.
+              </p>
+              <ul class="tags">
+                <li>Go</li><li>SQLite</li><li>Docker</li>
+              </ul>
+            </li>
+          </ol>
+          <p class="note" data-i18n="work.note">
+            Nie wszystko można pokazać publicznie. Kilka projektów opiszę na rozmowie — kod mam w repozytorium prywatnym.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section" id="stack" aria-labelledby="h-stack">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="h-stack"><span class="idx" aria-hidden="true">03</span><span data-i18n="stack.title">Stack</span></h2>
+        <div class="section__body">
+          <dl class="stack">
+            <div>
+              <dt data-i18n="stack.lang">Języki</dt>
+              <dd>TypeScript, Go, SQL, Bash</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.back">Backend</dt>
+              <dd>Node.js (Fastify, Nest), PostgreSQL, Redis, RabbitMQ</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.front">Frontend</dt>
+              <dd>React, Next.js, dostępność (WCAG 2.2 AA), CSS bez frameworka gdy warto</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.ops">Infrastruktura</dt>
+              <dd>Docker, GitHub Actions, Terraform (podstawy), Vercel, Hetzner</dd>
+            </div>
+            <div>
+              <dt data-i18n="stack.test">Testy</dt>
+              <dd>Vitest, Playwright, testcontainers</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact" id="kontakt" aria-labelledby="h-contact">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="h-contact"><span class="idx" aria-hidden="true">04</span><span data-i18n="contact.title">Kontakt</span></h2>
+        <div class="section__body">
+          <p class="contact__lead" data-i18n="contact.lead">
+            Szukasz osoby do projektu, zespołu albo konsultacji? Napisz dwa zdania o tym, co budujecie
+            — odpowiadam w ciągu jednego dnia roboczego.
+          </p>
+          <p class="contact__mail">
+            <a href="mailto:marek@example.com">marek@example.com</a>
+            <button class="copy" id="copy-mail" type="button" data-email="marek@example.com">
+              <span data-i18n="contact.copy">Kopiuj</span>
+            </button>
+          </p>
+          <p class="copied" id="copy-status" role="status" aria-live="polite"></p>
+          <ul class="links">
+            <li><a href="https://github.com/" rel="me noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/" rel="me noopener">LinkedIn</a></li>
+            <li><a href="https://example.com/cv.pdf" type="application/pdf">CV (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span data-i18n="foot.rights">© 2026 Marek Nowak</span> · <span data-i18n="foot.role">programista</span></p>
+      <p class="foot__meta">
+        <span data-i18n="foot.built">HTML, CSS i trochę JS. Bez frameworka.</span>
+        <a href="#top" data-i18n="foot.top">Do góry ↑</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
