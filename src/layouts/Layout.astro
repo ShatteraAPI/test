@@ -1,0 +1,277 @@
+---
+import '../styles/global.css';
+import { site } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = `${site.name}: zapiekanki z grilla, godziny otwarcia i dojazd. ${site.address.street}, ${site.address.city}.`,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf6ee" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">{site.name}</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="menu-glówne"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          Menu
+        </button>
+        <nav class="nav-panel" id="menu-glówne" aria-label="Główna">
+          <a href="#menu">Menu</a>
+          <a href="#godziny">Godziny</a>
+          <a href="#dojazd">Dojazd</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href={`tel:${site.phone.replace(/\s/g, '')}`}>Zadzwoń</a>
+      </div>
+    </header>
+    <main id="tresc">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-name">{site.name}</p>
+          <p class="muted">
+            {site.address.street}
+            <br />
+            {site.address.city}
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-h">Kontakt</h2>
+          <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div>
+          <h2 class="footer-h">Na stronie</h2>
+          <p><a href="#menu">Menu</a></p>
+          <p><a href="#godziny">Godziny</a></p>
+          <p><a href="#dojazd">Dojazd</a></p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      const panel = document.getElementById('menu-glówne');
+      if (toggle && panel) {
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          panel.classList.toggle('is-open', !open);
+        });
+        panel.querySelectorAll('a').forEach((a) =>
+          a.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', 'false');
+            panel.classList.remove('is-open');
+          }),
+        );
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 50;
+    padding: 8px 16px;
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    border-radius: var(--radius-md);
+  }
+  .skip:focus { left: 16px; }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 68px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--color-fg);
+    text-decoration: none;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .header-cta { margin-left: auto; }
+
+  .nav-toggle {
+    display: none;
+    margin-left: auto;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-fg);
+    background: transparent;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+  .nav-toggle:hover { background: var(--color-surface-2); }
+
+  .nav-panel {
+    display: flex;
+    gap: 24px;
+  }
+  .nav-panel a {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding-block: 8px;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-panel a:hover {
+    color: var(--color-fg);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+  .btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 86%, black); }
+  .btn-primary:active { background: color-mix(in srgb, var(--color-accent) 78%, black); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-fg);
+    border-color: var(--color-line-strong);
+  }
+  .btn-secondary:hover { background: var(--color-surface); }
+  .btn-lg { min-height: 52px; padding: 0 26px; font-size: 1.0625rem; }
+
+  .muted { color: var(--color-muted); }
+
+  .site-footer {
+    border-top: 1px solid var(--color-line);
+    background: var(--color-surface-2);
+    padding-block: 48px 40px;
+    font-size: 0.95rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .footer-h {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+  }
+  .site-footer a {
+    color: var(--color-fg);
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 4px;
+  }
+  .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; }
+    .header-cta { display: none; }
+    .nav-panel {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 20px 20px;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-line);
+    }
+    .nav-panel.is-open { display: flex; }
+    .nav-panel a {
+      padding-block: 14px;
+      font-size: 1.0625rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .site-header { position: sticky; }
+    .header-inner { position: relative; }
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    .container { padding-inline: 16px; }
+  }
+</style>
