@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Menu from '../components/Menu.astro';
+import Robimy from '../components/Robimy.astro';
+import Gdzie from '../components/Gdzie.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Footer from '../components/Footer.astro';
+
+import { site } from '../data/site';
+
+const title = `${site.name} — ${site.tagline}`;
+const description =
+  'Budka z zapiekankami: pieczarki, cebula i ser w bułce z pieca. Menu, godziny otwarcia i zamówienia telefoniczne.';
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main>
+    <Hero />
+    <Menu />
+    <Robimy />
+    <Gdzie />
+    <Kontakt />
+  </main>
+  <Footer />
+</Base>

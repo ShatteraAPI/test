@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="kontakt" class="mx-auto w-full max-w-[1120px] px-5 pt-16 sm:px-6 sm:pt-24">
+  <div class="rule"></div>
+
+  <div class="grid gap-8 pt-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
+    <div>
+      <h2 class="text-[clamp(30px,6vw,52px)]">Zamów albo zapytaj</h2>
+      <p class="mt-4 max-w-[46ch] text-[17px] text-steel">
+        Najszybciej telefonicznie — odbieramy między obłożeniami. Na większe zamówienia
+        (osiem sztuk i więcej) zadzwoń z godzinę wyprzedzenia, zdążymy przygotować bułki.
+      </p>
+    </div>
+
+    <div class="grid gap-3">
+      <a href={site.phoneHref} class="btn btn-primary w-full sm:w-auto sm:justify-self-start">
+        {site.phone}
+      </a>
+      <a
+        href={`mailto:${site.email}`}
+        class="text-[16px] text-steel underline decoration-1 underline-offset-4 hover:text-ink"
+      >
+        {site.email}
+      </a>
+    </div>
+  </div>
+</section>

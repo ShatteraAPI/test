@@ -1,0 +1,50 @@
+---
+import { site, photos } from '../data/site';
+---
+
+<section id="gdzie" class="mx-auto w-full max-w-[1120px] px-5 pt-16 sm:px-6 sm:pt-24">
+  <h2 class="text-[clamp(30px,6vw,52px)]">Gdzie nas znajdziesz</h2>
+
+  <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+    <div>
+      <p class="text-[18px] text-ink">{site.address}</p>
+      <p class="mt-2 max-w-[40ch] text-[16px] text-steel">{site.addressNote}</p>
+
+      <table class="mt-7 w-full border-collapse text-left text-[16px]">
+        <caption class="sr-only">Godziny otwarcia</caption>
+        <tbody>
+          {
+            site.hours.map((row) => (
+              <tr class="rule">
+                <th scope="row" class="py-3 pr-4 font-normal text-steel">
+                  {row.days}
+                </th>
+                <td class="py-3 text-right font-semibold tabular-nums">{row.time}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href={site.mapsUrl} class="btn btn-ghost" rel="noopener">Otwórz w mapach</a>
+        <a href={site.phoneHref} class="btn btn-primary">{site.orderCta}</a>
+      </div>
+    </div>
+
+    <figure class="m-0">
+      <img
+        class="photo aspect-[16/10] w-full object-cover"
+        src={photos.stall.src}
+        alt={photos.stall.alt}
+        width={photos.stall.width}
+        height={photos.stall.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="credit mt-2">
+        Zdjęcie: {photos.stall.author}, {photos.stall.license}
+      </figcaption>
+    </figure>
+  </div>
+</section>
