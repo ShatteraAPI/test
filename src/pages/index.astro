@@ -5,6 +5,7 @@ import { hoursForDay, phoneHref, site } from '../lib/site';
 const today = new Date().getDay(); // 0 = niedziela
 const todayRow = hoursForDay(today);
 const todayLabel = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'][today];
+const todayHours = todayRow ? `${todayRow.open}–${todayRow.close}` : 'zamknięte';
 ---
 
 <Layout>
@@ -14,19 +15,14 @@ const todayLabel = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek'
         <h1>Zapiekanki z pieca, prosto z grilla</h1>
         <p class="hero-lede">
           Ciepła bagietka z grilla, ser i sos. Na miejscu albo na wynos.
-          {todayRow && (
-            <>
-              <br />
-              <span class="hours-badge">
-                Dziś ({todayLabel}) {todayRow.open}–{todayRow.close}
-              </span>
-            </>
-          )}
+          <br />
+          <span class="hours-badge">
+            Dziś ({todayLabel}) {todayHours}
+          </span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#menu">Zobacz menu</a>
           <a class="btn btn-secondary btn-lg" href={phoneHref}>Zadzwoń: {site.phone}</a>
-        </div>
         </div>
         <p class="hero-note muted">
           {site.address.street}, {site.address.city} — {site.address.note}

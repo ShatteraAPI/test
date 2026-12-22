@@ -11,6 +11,10 @@ const {
   title = `${site.name} — ${site.tagline}`,
   description = site.metaDescription,
 } = Astro.props;
+
+// Ten sam nagłówek występuje na stronie głównej i w stopce (gdzie podstrony nie ma),
+// więc hashe z nav celują w sekcje strony głównej.
+const sitePath = (href: string) => (href.startsWith('#') ? `/${href}` : href);
 ---
 
 <!doctype html>
@@ -53,7 +57,7 @@ const {
           Menu
         </button>
         <nav class="nav-panel" id="nav-main" aria-label="Główna">
-          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          {nav.map((item) => <a href={sitePath(item.href)}>{item.label}</a>)}
         </nav>
         <a class="btn btn-primary header-cta" href={phoneHref}>Zadzwoń</a>
       </div>
@@ -78,7 +82,7 @@ const {
         </div>
         <div>
           <h2 class="footer-h">Na stronie</h2>
-          {nav.map((item) => <p><a href={item.href}>{item.label}</a></p>)}
+          {nav.map((item) => <p><a href={sitePath(item.href)}>{item.label}</a></p>)}
         </div>
       </div>
     </footer>
