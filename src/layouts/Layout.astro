@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site } from '../lib/site';
+import { nav, phoneHref, site } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -50,12 +50,9 @@ const {
           Menu
         </button>
         <nav class="nav-panel" id="nav-main" aria-label="Główna">
-          <a href="#menu">Menu</a>
-          <a href="#godziny">Godziny</a>
-          <a href="#dojazd">Dojazd</a>
-          <a href="#kontakt">Kontakt</a>
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
-        <a class="btn btn-primary header-cta" href={`tel:${site.phone.replace(/\s/g, '')}`}>Zadzwoń</a>
+        <a class="btn btn-primary header-cta" href={phoneHref}>Zadzwoń</a>
       </div>
     </header>
     <main id="tresc">
@@ -73,14 +70,12 @@ const {
         </div>
         <div>
           <h2 class="footer-h">Kontakt</h2>
-          <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+          <p><a href={phoneHref}>{site.phone}</a></p>
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         <div>
           <h2 class="footer-h">Na stronie</h2>
-          <p><a href="#menu">Menu</a></p>
-          <p><a href="#godziny">Godziny</a></p>
-          <p><a href="#dojazd">Dojazd</a></p>
+          {nav.map((item) => <p><a href={item.href}>{item.label}</a></p>)}
         </div>
       </div>
     </footer>

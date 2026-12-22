@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site } from '../lib/site';
+import { hoursForDay, phoneHref, site } from '../lib/site';
 
-const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 const today = new Date().getDay(); // 0 = niedziela
-const todayLabel = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'][today];
+const todayRow = hoursForDay(today);
+const todayLabel = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'][today];
 ---
 
 <Layout>
@@ -70,11 +70,14 @@ const todayLabel = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek'
     <div class="container split">
       <div>
         <h2>Godziny otwarcia</h2>
+        <p class="hours-today">
+          Dziś, {todayLabel}: {todayRow ? `${todayRow.open}–${todayRow.close}` : 'zamknięte'}
+        </p>
         <table class="hours">
           <tbody>
             {site.hours.map((row) => (
-              <tr class:list={[todayLabel === row.days ? 'is-today' : '']}>
-                <th scope="row">{row.days}</th>
+              <tr class:list={[row === todayRow ? 'is-today' : '']}>
+                <th scope="row">{row.label}</th>
                 <td>{row.open}–{row.close}</td>
               </tr>
             ))}
@@ -240,6 +243,10 @@ const todayLabel = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek'
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 48px;
   }
+  .hours-today {
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
   .hours {
     width: 100%;
     border-collapse: collapse;
@@ -256,11 +263,6 @@ const todayLabel = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek'
   .hours .is-today th,
   .hours .is-today td {
     font-weight: 600;
-  }
-  .hours .is-today th::after {
-    content: ' (dziś)';
-    font-weight: 400;
-    color: var(--color-muted);
   }
   .small { font-size: 0.925rem; margin-top: 20px; }
   .mt-16 { margin-top: 16px; }
