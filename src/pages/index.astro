@@ -118,7 +118,7 @@ const todayLabel = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek'
         Zamówienia telefoniczne i pytania o większe zamówienia — zadzwoń albo napisz.
       </p>
       <div class="contact-links">
-        <a class="btn btn-primary btn-lg" href={phoneHref}>{site.phone}</a>
+        <a class="btn btn-secondary btn-lg" href={phoneHref}>{site.phone}</a>
         <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </div>
@@ -285,7 +285,10 @@ const todayLabel = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek'
   .small { font-size: 0.925rem; margin-top: 20px; }
   .mt-16 { margin-top: 16px; }
 
-  .contact { max-width: 720px; }
+  .contact { max-width: 1120px; }
+  .contact > h2,
+  .contact .lede,
+  .contact .contact-links { max-width: 60ch; }
   .contact .lede { font-size: 1.0625rem; color: var(--color-muted); }
   .contact-links {
     display: flex;
@@ -297,6 +300,9 @@ const todayLabel = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek'
   .link {
     color: var(--color-accent);
     text-underline-offset: 3px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   @media (max-width: 860px) {

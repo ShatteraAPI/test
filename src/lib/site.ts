@@ -10,7 +10,10 @@ export type HoursRow = {
 
 export const site = {
   name: 'Budka z zapiekankami', // TODO: prawdziwa nazwa
-  tagline: 'Zapiekanki z grilla na miejscu i na wynos', // TODO: zdanie o budce swoimi słowami
+  tagline: 'Zapiekanki z grilla, na miejscu i na wynos', // TODO: zdanie o budce swoimi słowami
+  // TODO: jedno zdanie dla wyszukiwarki (ok. 155 znaków). Bez zmyślonych faktów.
+  metaDescription:
+    'Budka z zapiekankami z grilla: menu, godziny otwarcia, dojazd i telefon. Na miejscu i na wynos.',
   address: {
     street: 'ul. Przykładowa 12', // TODO
     city: '00-000 Miasto', // TODO
@@ -27,7 +30,7 @@ export const site = {
 
   // Menu i ceny są przykładowe. Podmień na aktualny cennik.
   menu: [
-    { name: 'Zapiekanka klasyczna', desc: 'Bagietka z pieca, ser, pieczarki, sos z własnej receptury', price: '12 zł' },
+    { name: 'Zapiekanka klasyczna', desc: 'Bagietka z pieca, ser, pieczarki, sos', price: '12 zł' },
     { name: 'Zapiekanka z szynką', desc: 'Klasyczna z szynką i dodatkową warstwą sera', price: '15 zł' },
     { name: 'Zapiekanka ostra', desc: 'Klasyczna z papryczką i sosem czosnkowym', price: '14 zł' },
   ],

@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = `${site.name} — ${site.tagline}`,
-  description = `${site.name}: zapiekanki z grilla, godziny otwarcia i dojazd. ${site.address.street}, ${site.address.city}.`,
+  description = site.metaDescription,
 } = Astro.props;
 ---
 
@@ -21,6 +21,9 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <meta name="theme-color" content="#faf6ee" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,6 +114,7 @@ const {
     border-radius: var(--radius-md);
   }
   .skip:focus { left: 16px; }
+  .skip:focus-visible { outline-color: var(--color-accent-fg); }
 
   .container {
     width: 100%;
@@ -177,6 +181,10 @@ const {
   .nav-panel a:hover {
     color: var(--color-fg);
     border-bottom-color: var(--color-accent);
+  }
+  .nav-panel a:focus-visible {
+    color: var(--color-fg);
+    outline-offset: 2px;
   }
 
   .btn {
