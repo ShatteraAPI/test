@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+
+const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
+const today = new Date().getDay(); // 0 = niedziela
+const todayLabel = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'][today];
+---
+
+<Layout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Zapiekanki z pieca, prosto z grilla</h1>
+        <p class="hero-lede">
+          Ciepła bagietka, ser i sos z własnej receptury. Na miejscu albo na wynos —
+          podajemy od {site.hours[0].open}.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#menu">Zobacz menu</a>
+          <a class="btn btn-secondary btn-lg" href={phoneHref}>Zadzwoń: {site.phone}</a>
+        </div>
+        <p class="hero-note muted">
+          {site.address.street}, {site.address.city} — {site.address.note}
+        </p>
+      </div>
+
+      <figure class="hero-slot">
+        <div class="slot">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 16l5-5 4 4 3-3 6 6" />
+            <circle cx="9" cy="9.5" r="1.3" />
+          </svg>
+          <p class="slot-title">Miejsce na zdjęcie budki</p>
+          <p class="slot-hint">
+            Wstaw plik do <code>public/</code> (np. <code>public/budka.jpg</code>) i podmień ten
+            blok na <code>&lt;img src="/budka.jpg" alt="…" width="1200" height="900"&gt;</code>.
+          </p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="container">
+      <header class="section-head">
+        <h2>Menu</h2>
+        <p class="muted">
+          Ceny i pozycje są przykładowe — podmień je na swój aktualny cennik w pliku
+          <code>src/lib/site.ts</code>.
+        </p>
+      </header>
+
+      <ul class="board">
+        {site.menu.map((item) => (
+          <li class="board-item">
+            <div>
+              <p class="board-name">{item.name}</p>
+              <p class="board-desc muted">{item.desc}</p>
+            </div>
+            <p class="board-price">{item.price}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="godziny" class="section section-alt">
+    <div class="container split">
+      <div>
+        <h2>Godziny otwarcia</h2>
+        <table class="hours">
+          <tbody>
+            {site.hours.map((row) => (
+              <tr class:list={[todayLabel === row.days ? 'is-today' : '']}>
+                <th scope="row">{row.days}</th>
+                <td>{row.open}–{row.close}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted small">
+          Godziny są przykładowe. W święta i przy gorszej pogodzie warto zadzwonić: {site.phone}.
+        </p>
+      </div>
+
+      <div id="dojazd">
+        <h2>Dojazd</h2>
+        <p>
+          {site.address.street}
+          <br />
+          {site.address.city}
+          <br />
+          {site.address.note}
+        </p>
+        <p class="mt-16">
+          <a class="btn btn-secondary" href={site.mapsUrl} rel="noopener">Wyznacz trasę</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section">
+    <div class="container contact">
+      <h2>Kontakt</h2>
+      <p class="lede">
+        Zamówienia telefoniczne i pytania o większe zamówienia — dzwoń albo napisz.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary btn-lg" href={phoneHref}>{site.phone}</a>
+        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    padding-block: 72px 64px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    max-width: 15ch;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .hero-lede {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    max-width: 46ch;
+    margin: 0 0 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-note {
+    margin: 20px 0 0;
+    font-size: 0.95rem;
+  }
+
+  .slot {
+    border: 1px dashed var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+    padding: 40px 28px;
+    text-align: center;
+    color: var(--color-muted);
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hero-slot { margin: 0; }
+  .slot-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-fg);
+  }
+  .slot-hint { font-size: 0.9rem; max-width: 34ch; }
+  .slot-hint code,
+  .section-head code {
+    font-size: 0.85em;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 1px 5px;
+  }
+
+  .section { padding-block: 72px; }
+  .section-alt {
+    background: var(--color-surface-2);
+    border-block: 1px solid var(--color-line);
+  }
+  .section-head { margin-bottom: 32px; }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+    overflow-wrap: break-word;
+  }
+  .section-head p { margin: 0; max-width: 62ch; }
+
+  .board {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .board-item {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+  .board-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .board-desc {
+    margin: 0;
+    font-size: 0.975rem;
+    max-width: 52ch;
+  }
+  .board-price {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+  .hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .hours th,
+  .hours td {
+    text-align: left;
+    font-weight: 400;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .hours td { text-align: right; }
+  .hours .is-today th,
+  .hours .is-today td {
+    font-weight: 600;
+  }
+  .hours .is-today th::after {
+    content: ' (dziś)';
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .small { font-size: 0.925rem; margin-top: 20px; }
+  .mt-16 { margin-top: 16px; }
+
+  .contact { max-width: 720px; }
+  .contact .lede { font-size: 1.0625rem; color: var(--color-muted); }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 24px;
+  }
+  .link {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .hero { padding-block: 40px 48px; }
+    .hero-inner,
+    .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .section { padding-block: 48px; }
+    .board-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 18px; }
+    .slot { min-height: 220px; padding: 32px 20px; }
+  }
+</style>
