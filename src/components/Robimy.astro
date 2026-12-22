@@ -1,0 +1,47 @@
+---
+import { steps, photos } from '../data/site';
+---
+
+<section id="piec" class="mx-auto w-full max-w-[1120px] px-5 pt-16 sm:px-6 sm:pt-24">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+    <figure class="m-0 lg:order-2">
+      <img
+        class="photo aspect-[2/1] w-full object-cover"
+        src={photos.closeUp.src}
+        alt={photos.closeUp.alt}
+        width={photos.closeUp.width}
+        height={photos.closeUp.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="credit mt-2">
+        Zdjęcie: {photos.closeUp.author}, {photos.closeUp.license}
+      </figcaption>
+    </figure>
+
+    <div>
+      <h2 class="text-[clamp(30px,6vw,52px)]">Jak robimy zapiekankę</h2>
+
+      <ol class="mt-7 grid gap-6">
+        {
+          steps.map((step, index) => (
+            <li class="grid grid-cols-[2rem_1fr] gap-x-3">
+              <span class="num text-[15px]" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-[21px] sm:text-[23px]">{step.title}</h3>
+                <p class="mt-1 text-[16px] text-steel">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mt-7 text-[15px] text-steel">
+        Bez mikrofalówki i bez odgrzewania. Jeśli nie ma pieczarek, nie ma zapiekanki —
+        czekasz albo wracasz.
+      </p>
+    </div>
+  </div>
+</section>

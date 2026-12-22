@@ -1,0 +1,47 @@
+---
+import { site, photos } from '../data/site';
+
+const todayRow = site.hours[0];
+---
+
+<section id="tresc" class="mx-auto w-full max-w-[1120px] px-5 pt-12 sm:px-6 sm:pt-20">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+    <div>
+      <h1 class="text-[clamp(40px,9vw,76px)] tracking-[-0.01em]">
+        Gorąca zapiekanka, prosto z budki
+      </h1>
+
+      <p class="mt-5 max-w-[46ch] text-[18px] text-steel sm:text-[19px]">
+        Pieczarki z cebulą, ser i bułka z pieca. Robimy na miejscu, na telefon i na wynos.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href={site.phoneHref} class="btn btn-primary">{site.orderCta}</a>
+        <a href="#menu" class="btn btn-ghost">{site.menuCta}</a>
+      </div>
+
+      <p class="rule mt-8 pt-4 text-[15px] text-steel">
+        Dziś {todayRow.days}: <strong class="font-semibold text-ink">{todayRow.time}</strong>
+        {' · '}
+        <a href="#gdzie" class="text-steel underline decoration-1 underline-offset-4 hover:text-ink">
+          {site.address}
+        </a>
+      </p>
+    </div>
+
+    <figure class="m-0">
+      <img
+        class="photo aspect-[16/9] w-full object-cover"
+        src={photos.hero.src}
+        alt={photos.hero.alt}
+        width={photos.hero.width}
+        height={photos.hero.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption class="credit mt-2">
+        Zdjęcie: {photos.hero.author}, {photos.hero.license}
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="mx-auto w-full max-w-[1120px] px-5 pb-10 pt-16 sm:px-6 sm:pt-24">
+  <div class="rule"></div>
+
+  <div class="grid gap-8 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <p class="font-display text-[22px]">{site.name}</p>
+      <p class="mt-1 text-[15px] text-steel">{site.tagline}</p>
+    </div>
+
+    <div>
+      <p class="text-[15px] font-semibold">Kontakt</p>
+      <ul class="mt-2 grid gap-1 text-[15px] text-steel">
+        <li><a href={site.phoneHref} class="text-steel hover:text-ink">{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`} class="text-steel hover:text-ink">{site.email}</a></li>
+        <li>{site.address}</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-[15px] font-semibold">Godziny</p>
+      <ul class="mt-2 grid gap-1 text-[15px] text-steel">
+        {site.hours.map((row) => <li>{row.days}: {row.time}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule mt-10 pt-5">
+    <p class="credit">
+      Zdjęcia: zapiekanka — MichalPL (CC BY-SA 4.0); zbliżenie — Mariuszjbie (CC BY-SA 3.0);
+      rząd budek — Kpalion (CC BY-SA 4.0). Wszystkie z Wikimedia Commons. Podmieniaj je na swoje
+      zdjęcia, wpisując pliki do <code>public/images/</code>.
+    </p>
+    <p class="credit mt-2">
+      © {new Date().getFullYear()} {site.name}. Ceny, godziny i adres są przykładowe.
+    </p>
+  </div>
+</footer>

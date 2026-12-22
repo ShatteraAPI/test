@@ -10,7 +10,7 @@ export const site = {
   phoneHref: 'tel:+48000000000',
   email: 'kontakt@example.com',
   address: 'ul. Przykładowa 1, 00-000 Miasto',
-  addressNote: 'Wpisz swój adres — miejsce na dojazd i punkt orientacyjny',
+  addressNote: 'Przy targu, po prawej stronie od głównego wejścia',
   mapsUrl: 'https://www.google.com/maps',
 
   // PODMIEŃ: godziny otwarcia
@@ -29,7 +29,6 @@ export type MenuItem = {
   name: string;
   ingredients: string;
   price: string;
-  note?: string;
 };
 
 // PODMIEŃ: nazwy, skład i ceny. Ceny są przykładowe.
@@ -43,7 +42,7 @@ export const menu: MenuItem[] = [
   {
     id: 'serowa',
     name: 'Serowa',
-    ingredients: 'Bułka, ser, ser i jeszcze trochę sera',
+    ingredients: 'Bułka, ser podwójnie, masło ziołowe',
     price: '16 zł',
   },
   {
@@ -72,6 +71,25 @@ export const menu: MenuItem[] = [
   },
 ];
 
+// PODMIEŃ: jeśli u siebie wydajesz dodatki, dopisz je tutaj.
+export const extras = 'Sos czosnkowy, keczup, ostre — po 1 zł.';
+
+// Sekcja „Jak robimy”. Trzy kroki, bez marketingowego zadęcia.
+export const steps = [
+  {
+    title: 'Bułka z pieca',
+    text: 'Podłużna, wypiekana u piekarza po sąsiedzku. Rozkrojona, nie przecięta na pół.',
+  },
+  {
+    title: 'Pieczarki i ser',
+    text: 'Pieczarki duszone na patelni z cebulą, na to ser, który ma się ciągnąć.',
+  },
+  {
+    title: 'Osiem minut w piecu',
+    text: 'Do zrumienienia. Wychodzi na papierze, gorąca, z keczupem albo sosem.',
+  },
+];
+
 export type Photo = {
   src: string;
   alt: string;
@@ -84,7 +102,8 @@ export type Photo = {
 };
 
 // Zdjęcia z Wikimedia Commons, użyte na licencji podanej obok autora.
-// Aby użyć własnych zdjęć: wrzuć pliki do public/images/ i podmień `src`.
+// Aby użyć własnych zdjęć: wrzuć pliki do public/images/ i podmień `src`
+// na '/images/nazwa-pliku.jpg' (wtedy podpis autora w stopce możesz usunąć).
 export const photos = {
   hero: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Polish_zapiekanka%2C_June_2021.jpg/1600px-Polish_zapiekanka%2C_June_2021.jpg',
@@ -97,10 +116,10 @@ export const photos = {
     source: 'https://commons.wikimedia.org/wiki/File:Polish_zapiekanka,_June_2021.jpg',
   },
   closeUp: {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Zapiekanka_3_%28270%C2%B0%29.jpg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Zapiekanka_3_%28270%C2%B0%29.jpg/1200px-Zapiekanka_3_%28270%C2%B0%29.jpg',
     alt: 'Zapiekanka z bliska: stopiony ser i kawałki pieczarek na bułce',
-    width: 1600,
-    height: 770,
+    width: 1200,
+    height: 577,
     author: 'Mariuszjbie',
     license: 'CC BY-SA 3.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
