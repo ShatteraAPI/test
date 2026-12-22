@@ -33,3 +33,5 @@ zamień blok `.slot` w `<figure class="hero-slot">` na:
 ```
 
 Godziny w tabeli i odznaka „Dziś” liczą się z daty w przeglądarce (bez stref czasowych serwera).
+Linki menu w nagłówku i stopce są zapisane jako `#sekcja` w `src/lib/site.ts` i działają z każdej
+podstrony (Layout zamienia je na `/#sekcja`), ale sekcje są tylko na stronie głównej.
