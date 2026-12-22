@@ -75,7 +75,7 @@ const todayHours = todayRow ? `${todayRow.open}–${todayRow.close}` : 'zamknię
       <div>
         <h2>Godziny otwarcia</h2>
         <p class="hours-today">
-          Dziś, {todayLabel}: {todayRow ? `${todayRow.open}–${todayRow.close}` : 'zamknięte'}
+          Dziś, {todayLabel}: {todayHours}
         </p>
         <table class="hours">
           <tbody>

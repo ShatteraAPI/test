@@ -43,7 +43,7 @@ export const nav = [
   { href: '#kontakt', label: 'Kontakt' },
 ];
 
-export const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
+export const phoneHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 
 /** Wiersz godzin dla danego dnia (0 = niedziela). */
 export function hoursForDay(day: number): HoursRow | undefined {
