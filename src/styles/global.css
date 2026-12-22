@@ -1,3 +1,8 @@
+/* Hallmark stamp — build: budka-zapiekanki v1 · theme: custom (poster budki) · genre: editorial
+ * critique: budka to miejsce z ulicy, nie restauracja — kremowy papier, atrament i jedna
+   czerwień jak keczup; krój Anton jak szyld malowany szablonem; zdjęcie robi całą robotę.
+ * Podmień co chcesz: tokeny poniżej sterują całą stroną.
+ */
 @import "tailwindcss";
 
 /* System wizualny: papier z budki (kremowy), atrament, stal (tekst pomocniczy),
@@ -20,6 +25,7 @@
     overflow-x: clip;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
   }
 
   body {
@@ -66,14 +72,75 @@
 }
 
 @layer components {
-  /* Kreska pod sekcją, jak linia na papierze do pakowania. */
+  /* Linia oddzielająca, jak zagięcie na papierze od zapiekanki. */
   .rule {
     border-top: 1px solid var(--color-line);
   }
 
-  /* Numer pozycji w menu — tabularyczny, bez ozdób. */
+  /* Numer pozycji w menu — równy, bez ozdób. */
   .num {
     font-variant-numeric: tabular-nums;
+    color: var(--color-steel);
+  }
+
+  /* Przyciski: jeden kształt, jeden akcent, wszystkie stany. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 1.15rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-dark);
+  }
+
+  .btn-primary:active {
+    background-color: var(--color-accent-dark);
+    transform: translateY(1px);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-paper-2);
+  }
+
+  .btn-ghost:active {
+    transform: translateY(1px);
+  }
+
+  /* Duże zdjęcie: zdjęcie niesie sekcję, ramka jest tylko ramką. */
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background-color: var(--color-paper-2);
+  }
+
+  .credit {
+    font-size: 12px;
+    line-height: 1.5;
     color: var(--color-steel);
   }
 }

@@ -1,14 +1,27 @@
-// Cała treść strony w jednym miejscu. Podmień adres, telefon, ceny i zdjęcia.
+// Cała treść strony w jednym miejscu. Podmień adres, telefon, ceny i zdjęcia
+// — nic poza tym plikiem nie wymaga zmian przy codziennej aktualizacji.
 
 export const site = {
   name: 'Zapiekarnia',
-  tagline: 'Zapiekanki bez ceregieli',
-  phoneLabel: '+48 000 000 000',
+  tagline: 'Budka z zapiekankami',
+
+  // PODMIEŃ: dane kontaktowe
+  phone: '+48 000 000 000',
   phoneHref: 'tel:+48000000000',
   email: 'kontakt@example.com',
   address: 'ul. Przykładowa 1, 00-000 Miasto',
-  addressNote: 'Adres do podmiany — wpisz swój',
-  hours: ['pon.–czw. 11:00–21:00', 'pt.–sob. 11:00–23:00', 'nd. 12:00–20:00'],
+  addressNote: 'Wpisz swój adres — miejsce na dojazd i punkt orientacyjny',
+  mapsUrl: 'https://www.google.com/maps',
+
+  // PODMIEŃ: godziny otwarcia
+  hours: [
+    { days: 'pon.–czw.', time: '11:00–21:00' },
+    { days: 'pt.–sob.', time: '11:00–23:00' },
+    { days: 'niedziela', time: '12:00–20:00' },
+  ],
+
+  orderCta: 'Zamów telefonicznie',
+  menuCta: 'Zobacz menu',
 } as const;
 
 export type MenuItem = {
@@ -16,21 +29,21 @@ export type MenuItem = {
   name: string;
   ingredients: string;
   price: string;
-  tag?: string;
+  note?: string;
 };
 
-// Ceny i nazwy są przykładowe — podmień na swoje.
+// PODMIEŃ: nazwy, skład i ceny. Ceny są przykładowe.
 export const menu: MenuItem[] = [
   {
-    id: 'klasyk',
-    name: 'Klasyk',
+    id: 'klasyczna',
+    name: 'Klasyczna',
     ingredients: 'Bułka, pieczarki, cebula, ser, keczup',
     price: '14 zł',
   },
   {
     id: 'serowa',
     name: 'Serowa',
-    ingredients: 'Bułka, ser, ser, ser — i jeszcze trochę sera',
+    ingredients: 'Bułka, ser, ser i jeszcze trochę sera',
     price: '16 zł',
   },
   {
@@ -40,20 +53,20 @@ export const menu: MenuItem[] = [
     price: '17 zł',
   },
   {
-    id: 'hawajska',
-    name: 'Hawajska',
+    id: 'z-szynka',
+    name: 'Z szynką i ananasem',
     ingredients: 'Bułka, pieczarki, szynka, ananas, ser, sos',
     price: '18 zł',
   },
   {
-    id: 'vege',
-    name: 'Vege',
-    ingredients: 'Bułka, pieczarki, papryka, cebula, ser, majonez czosnkowy',
+    id: 'wegetarianska',
+    name: 'Wegetariańska',
+    ingredients: 'Bułka, pieczarki, papryka, cebula, ser, sos czosnkowy',
     price: '16 zł',
   },
   {
-    id: 'sos-kaczka',
-    name: 'Sos z kaczki',
+    id: 'sos-z-kaczki',
+    name: 'Z sosem z kaczki',
     ingredients: 'Bułka, pieczarki, cebula, ser, sos z kaczki',
     price: '19 zł',
   },
@@ -62,39 +75,45 @@ export const menu: MenuItem[] = [
 export type Photo = {
   src: string;
   alt: string;
+  width: number;
+  height: number;
   author: string;
   license: string;
+  licenseUrl: string;
   source: string;
 };
 
-// Zdjęcia z Wikimedia Commons; autor i licencja z metadanych pliku (dane z 2026-12-22).
+// Zdjęcia z Wikimedia Commons, użyte na licencji podanej obok autora.
+// Aby użyć własnych zdjęć: wrzuć pliki do public/images/ i podmień `src`.
 export const photos = {
   hero: {
-    src: '/images/zapiekanka-klasyczna.jpg',
-    alt: 'Zapiekanka z pieczarkami i roztopionym serem w podłużnej bułce, obok keczup',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Polish_zapiekanka%2C_June_2021.jpg/1600px-Polish_zapiekanka%2C_June_2021.jpg',
+    alt: 'Zapiekanka w podłużnej bułce, z pieczarkami i roztopionym serem',
+    width: 1600,
+    height: 900,
     author: 'MichalPL',
     license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Polish_zapiekanka,_June_2021.jpg',
   },
-  market: {
-    src: '/images/plac-nowy.jpg',
-    alt: 'Budki z zapiekankami na placu Nowym w Krakowie, widziane z góry',
-    author: 'Kpalion',
-    license: 'CC BY-SA 4.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Zapiekanki,_Plac_Nowy,_Krak%C3%B3w.jpg',
-  },
-  close: {
-    src: '/images/zapiekanka-z-bliska.jpg',
-    alt: 'Zapiekanka widziana z bliska, ze stopionym serem i kawałkami pieczarek',
+  closeUp: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Zapiekanka_3_%28270%C2%B0%29.jpg',
+    alt: 'Zapiekanka z bliska: stopiony ser i kawałki pieczarek na bułce',
+    width: 1600,
+    height: 770,
     author: 'Mariuszjbie',
     license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Zapiekanka_3_(270%C2%B0).jpg',
   },
-  war: {
-    src: '/images/zapiekanka-warszawa.jpg',
-    alt: 'Zapiekanka z pieczarkami i serem w papierku zapiekanym na papierze, ujęcie z boku',
-    author: 'Аимаина хикари',
-    license: 'CC0',
-    source: 'https://commons.wikimedia.org/wiki/File:Zapiekanka_Warszawa.jpg',
+  stall: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Zapiekanki%2C_Plac_Nowy%2C_Krak%C3%B3w.jpg/1600px-Zapiekanki%2C_Plac_Nowy%2C_Krak%C3%B3w.jpg',
+    alt: 'Rząd budek z zapiekankami, widziany z góry',
+    width: 1600,
+    height: 1000,
+    author: 'Kpalion',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Zapiekanki,_Plac_Nowy,_Krak%C3%B3w.jpg',
   },
 } satisfies Record<string, Photo>;
