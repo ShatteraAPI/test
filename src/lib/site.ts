@@ -10,7 +10,7 @@ export type HoursRow = {
 
 export const site = {
   name: 'Budka z zapiekankami', // TODO: prawdziwa nazwa
-  tagline: 'Zapiekanki z grilla, dwa kroki od rynku', // TODO: zdanie o budce swoimi słowami
+  tagline: 'Zapiekanki z grilla na miejscu i na wynos', // TODO: zdanie o budce swoimi słowami
   address: {
     street: 'ul. Przykładowa 12', // TODO
     city: '00-000 Miasto', // TODO
